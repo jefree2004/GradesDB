@@ -11,7 +11,10 @@ USE grades_db;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS people;
 DROP TABLE IF EXISTS professors;
+DROP TABLE IF EXISTS students;
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- Definición tabla people
 
 CREATE TABLE people (
     person_id INT AUTO_INCREMENT,
@@ -30,4 +33,13 @@ CREATE TABLE professors (
     category VARCHAR(30) NOT NULL,
     PRIMARY KEY (professor_id),
     FOREIGN KEY (professor_id) REFERENCES people(person_id)
+);
+
+-- Definición tabla students
+
+CREATE TABLE students (
+    student_id INT,
+    access_method VARCHAR(20) NOT NULL,
+    PRIMARY KEY (student_id),
+    FOREIGN KEY (student_id) REFERENCES people(person_id)
 );
