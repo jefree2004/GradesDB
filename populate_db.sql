@@ -112,3 +112,19 @@ INSERT INTO groups (group_id, subject_id, group_name, activity, academic_year) V
     (1, 11, 'T1', 'Teoría', 2024),
     (2, 11, 'L1', 'Laboratorio', 2024),
     (3, 11, 'L2', 'Laboratorio', 2024);
+
+-- 20 alumnos están en el grupo de teoría
+-- los 10 primeros están en el L1
+-- los 10 restantes en el L2
+INSERT INTO students_groups (student_id, group_id) VALUES
+        -- Teoría
+        (6, 1), (7, 1), (8, 1), (9, 1), (10, 1),
+        (11, 1), (12, 1), (13, 1), (14, 1), (15, 1),
+        (16, 1), (17, 1), (18, 1), (19, 1), (20, 1),
+        (21, 1), (22, 1), (23, 1), (24, 1), (25, 1),
+        -- Laboratorio L1
+        (6, 2), (7, 2), (8, 2), (9, 2), (10, 2),
+        (11, 2), (12, 2), (13, 2), (14, 2), (15, 2),
+        -- Laboratorio L2
+        (16, 3), (17, 3), (18, 3), (19, 3), (20, 3),
+        (21, 3), (22, 3), (23, 3), (24, 3), (25, 3);
