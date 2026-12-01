@@ -1,6 +1,7 @@
+
 --
 -- Autor: Jefree Balseca
--- Fecha: Noviembre de 2026
+-- Fecha: Diciembre de 2026
 -- Descripción: Creación de la base de datos académica
 --
 
@@ -8,20 +9,25 @@ DROP DATABASE IF EXISTS grades_db;
 CREATE DATABASE grades_db;
 USE grades_db;
 
+-- Eliminación de tablas anteriores
+
 SET FOREIGN_KEY_CHECKS = 0;
+
 DROP TABLE IF EXISTS people;
 DROP TABLE IF EXISTS professors;
 DROP TABLE IF EXISTS students;
-DROP TABLE IF EXISTS subjects;
 DROP TABLE IF EXISTS degrees;
+DROP TABLE IF EXISTS subjects;
 DROP TABLE IF EXISTS groups;
 DROP TABLE IF EXISTS students_groups;
 DROP TABLE IF EXISTS grades;
 DROP TABLE IF EXISTS students_subjects;
 DROP TABLE IF EXISTS teaching_loads;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
--- Definición tabla people
+
+-- 1. Definición tabla people
 
 CREATE TABLE people (
     person_id INT AUTO_INCREMENT,
@@ -33,7 +39,8 @@ CREATE TABLE people (
     PRIMARY KEY (person_id)
 );
 
--- Definición tabla professors
+
+-- 2. Definición tabla professors
 
 CREATE TABLE professors (
     professor_id INT,
@@ -42,7 +49,8 @@ CREATE TABLE professors (
     FOREIGN KEY (professor_id) REFERENCES people(person_id)
 );
 
--- Definición tabla students
+
+-- 3. Definición tabla students
 
 CREATE TABLE students (
     student_id INT,
@@ -51,7 +59,8 @@ CREATE TABLE students (
     FOREIGN KEY (student_id) REFERENCES people(person_id)
 );
 
--- Definición tabla degrees
+
+-- 4. Definición tabla degrees
 
 CREATE TABLE degrees (
     degree_id INT AUTO_INCREMENT,
@@ -59,6 +68,50 @@ CREATE TABLE degrees (
     duration_years TINYINT NOT NULL,
     PRIMARY KEY (degree_id)
 );
+
+
+-- 5. Definición tabla subjects
+
+CREATE TABLE subjects (
+    subject_id INT AUTO_INCREMENT,
+    degree_id INT NOT NULL,
+    subject_name VARCHAR(120) NOT NULL,
+    acronym VARCHAR(12) NOT NULL,
+    credits TINYINT NOT NULL,
+    course TINYINT NOT NULL,
+    subject_type VARCHAR(30) NOT NULL,
+    PRIMARY KEY (subject_id),
+    FOREIGN KEY (degree_id) REFERENCES degrees(degree_id)
+);
+
+
+-- 6. Definición tabla groups
+
+CREATE TABLE groups (
+    group_id INT AUTO_INCREMENT,
+    subject_id INT NOT NULL,
+    group_name VARCHAR(40) NOT NULL,
+    activity VARCHAR(15) NOT NULL,
+    academic_year YEAR NOT NULL,
+    PRIMARY KEY (group_id),
+    FOREIGN KEY (subject_id) REFERENCES subjects(subject_id)
+);
+
+
+-- 7. Definición tabla students_groups
+
+CREATE TABLE students_groups (
+    student_group_id INT AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    group_id INT NOT NULL,
+    PRIMARY KEY (student_group_id),
+    CONSTRAINT uq_students_groups UNIQUE (student_id, group_id),
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (group_id) REFERENCES groups(group_id)
+);
+
+
+-- 8. Definición tabla grades
 
 CREATE TABLE grades (
     grade_id INT AUTO_INCREMENT,
@@ -72,6 +125,9 @@ CREATE TABLE grades (
     FOREIGN KEY (group_id) REFERENCES groups(group_id)
 );
 
+
+-- 9. Definición tabla students_subjects
+
 CREATE TABLE students_subjects (
     student_subject_id INT AUTO_INCREMENT,
     student_id INT NOT NULL,
@@ -81,6 +137,9 @@ CREATE TABLE students_subjects (
     FOREIGN KEY (student_id) REFERENCES students(student_id),
     FOREIGN KEY (subject_id) REFERENCES subjects(subject_id)
 );
+
+
+-- 10. Definición tabla teaching_loads
 
 CREATE TABLE teaching_loads (
     teaching_load_id INT AUTO_INCREMENT,
