@@ -14,6 +14,8 @@ DROP TABLE IF EXISTS professors;
 DROP TABLE IF EXISTS students;
 DROP TABLE IF EXISTS subjects;
 DROP TABLE IF EXISTS degrees;
+DROP TABLE IF EXISTS groups;
+DROP TABLE IF EXISTS students_groups;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- Definición tabla people

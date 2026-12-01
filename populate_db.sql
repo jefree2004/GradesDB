@@ -12,6 +12,8 @@ DELETE FROM professors;
 DELETE FROM students;
 DELETE FROM subjects;
 DELETE FROM degrees;
+DELETE FROM groups;
+DELETE FROM students_groups;
 SET FOREIGN_KEY_CHECKS = 1;
 	
 INSERT INTO people (person_id, dni, first_name, last_name, age, email) VALUES
@@ -104,3 +106,9 @@ INSERT INTO subjects (
     (15, 3, 'Introducción a la Ingeniería del Software y los Sistemas de Información II', 'IISSI-2', 6, 2, 'Obligatoria'),
     (16, 3, 'Sistemas Operativos', 'SO', 6, 2, 'Obligatoria'),
     (17, 3, 'Inteligencia Artificial', 'IA', 6, 2, 'Obligatoria');
+
+-- IISSI-1 tiene un grupo de teoría y dos de laboratorio
+INSERT INTO groups (group_id, subject_id, group_name, activity, academic_year) VALUES
+    (1, 11, 'T1', 'Teoría', 2024),
+    (2, 11, 'L1', 'Laboratorio', 2024),
+    (3, 11, 'L2', 'Laboratorio', 2024);
