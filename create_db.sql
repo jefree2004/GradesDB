@@ -151,3 +151,11 @@ CREATE TABLE teaching_loads (
     FOREIGN KEY (professor_id) REFERENCES professors(professor_id),
     FOREIGN KEY (group_id) REFERENCES groups(group_id)
 );
+
+-- Restricciones de la tabla people
+
+ALTER TABLE people
+    ADD CONSTRAINT ck_people_rn12_age CHECK (age BETWEEN 16 AND 70),
+    ADD CONSTRAINT ck_people_rn14_dni CHECK (dni REGEXP '^[0-9]{8}[A-Za-z]$'),
+    ADD CONSTRAINT uq_people_dni UNIQUE (dni),
+    ADD CONSTRAINT uq_people_email UNIQUE (email);
