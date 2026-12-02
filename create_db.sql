@@ -159,3 +159,9 @@ ALTER TABLE people
     ADD CONSTRAINT ck_people_rn14_dni CHECK (dni REGEXP '^[0-9]{8}[A-Za-z]$'),
     ADD CONSTRAINT uq_people_dni UNIQUE (dni),
     ADD CONSTRAINT uq_people_email UNIQUE (email);
+
+-- Categorías de profesor permitidas
+ALTER TABLE professors
+    ADD CONSTRAINT ck_professors_category CHECK (
+        category IN ('Ayudante','AyudanteDoctor','Titular','Catedrático')
+    );
