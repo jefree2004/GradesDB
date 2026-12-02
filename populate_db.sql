@@ -80,14 +80,7 @@ INSERT INTO degrees (degree_id, degree_name, duration_years) VALUES
     (2, 'Ingeniería de Computadores', 4),
     (3, 'Tecnologías Informáticas', 4);
 
-INSERT INTO subjects (
-    subject_id,
-    degree_id,
-    subject_name,
-    acronym,
-    credits,
-    course,
-    subject_type
+INSERT INTO subjects ( subject_id, degree_id, subject_name, acronym, credits, course, subject_type
 ) VALUES
     -- Primer curso (Tecnologías Informáticas)
     (1, 3, 'Fundamentos de Programación', 'FP', 12, 1, 'Formación Básica'),
